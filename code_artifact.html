@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="ne" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>नमस्ते रेस्टुरेन्ट एन्ड होटेल | पोखरा, नेपाल</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Devanagari & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        maroon: {
+                            800: '#7f1d1d',
+                            900: '#5c1111',
+                            950: '#3f0b0b',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        cream: '#fdfbf7',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fdfbf7;
+            color: #1f2937;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5efe6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7f1d1d;
+            border-radius: 4px;
+        }
+        .hero-pattern {
+            background-image: linear-gradient(rgba(63, 11, 11, 0.78), rgba(92, 17, 17, 0.85)), url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-500 selection:text-maroon-950">
+
+    <!-- ==================== टोस्ट नोटिफिकेसन (Message Box) ==================== -->
+    <div id="toastContainer" class="fixed top-20 right-4 z-[100] flex flex-col gap-2 max-w-sm w-[90%] pointer-events-none"></div>
+
+    <!-- ==================== माथिको न्याभिगेसन बार ==================== -->
+    <header class="sticky top-0 z-50 bg-maroon-950/95 backdrop-blur-md text-white shadow-lg border-b border-gold-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- लोगो -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-maroon-950 shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-hands-praying text-xl"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span data-i18n="brand_name" class="block text-lg sm:text-xl font-bold text-gold-400 tracking-wide">नमस्ते रेस्टुरेन्ट</span>
+                        <span data-i18n="brand_sub" class="block text-xs text-amber-100/90 tracking-wider">एन्ड होटेल • पोखरा</span>
+                    </div>
+                </a>
+
+                <!-- डेस्कटप न्याभिगेसन -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium">
+                    <a href="#home" data-i18n="nav_home" class="hover:text-gold-400 transition-colors py-2">गृहपृष्ठ</a>
+                    
+                    <!-- कोठाहरू ड्रपडाउन -->
+                    <div class="relative group py-2">
+                        <button class="flex items-center gap-1.5 hover:text-gold-400 transition-colors">
+                            <span data-i18n="nav_rooms">कोठाहरू</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] group-hover:rotate-180 transition-transform"></i>
+                        </button>
+                        <div class="absolute left-0 top-full mt-0 w-60 rounded-xl bg-white text-gray-800 shadow-2xl border border-amber-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 overflow-hidden">
+                            <a href="#rooms" class="block px-4 py-3 hover:bg-amber-50 border-b border-gray-100 transition-colors">
+                                <span data-i18n="nav_all_rooms" class="font-bold text-maroon-900 block">सबै कोठाहरू</span>
+                                <span data-i18n="nav_all_rooms_sub" class="text-xs text-gray-500">सुविधा र मूल्य तुलना गर्नुहोस्</span>
+                            </a>
+                            <a href="#room-deluxe" class="block px-4 py-3 hover:bg-amber-50 border-b border-gray-100 transition-colors">
+                                <span data-i18n="nav_deluxe" class="font-bold text-maroon-800 block">१. डिलक्स रुम</span>
+                                <span data-i18n="deluxe_price_tag" class="text-xs text-gold-600 font-semibold">रू. १,००० / रात</span>
+                            </a>
+                            <a href="#room-family" class="block px-4 py-3 hover:bg-amber-50 transition-colors">
+                                <span data-i18n="nav_family" class="font-bold text-maroon-800 block">२. फेमिली सुइट</span>
+                                <span data-i18n="family_price_tag" class="text-xs text-gold-600 font-semibold">रू. ८०० / रात</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="#menu" data-i18n="nav_menu" class="hover:text-gold-400 transition-colors py-2">रेस्टुरेन्ट / मेनु</a>
+                    <a href="#booking" data-i18n="nav_booking" class="hover:text-gold-400 transition-colors py-2">कोठा बुकिङ</a>
+                    <a href="#contact" data-i18n="nav_contact" class="hover:text-gold-400 transition-colors py-2">सम्पर्क</a>
+                </nav>
+
+                <!-- दायाँ एक्सन बटनहरू -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- भाषा परिवर्तन (Language Switcher) -->
+                    <button id="langToggleBtn" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-full bg-maroon-900 hover:bg-maroon-800 border border-gold-500/50 text-xs font-bold text-gold-400 transition-all flex items-center gap-1" title="Switch Language / भाषा परिवर्तन">
+                        <i class="fa-solid fa-globe text-[11px]"></i>
+                        <span id="langLabel">EN | ने</span>
+                    </button>
+
+                    <!-- कार्ट बटन -->
+                    <button onclick="openCartModal()" class="relative p-2.5 rounded-full bg-maroon-900 hover:bg-maroon-800 border border-gold-500/40 text-gold-400 transition-all" aria-label="अर्डर कार्ट">
+                        <i class="fa-solid fa-basket-shopping text-lg"></i>
+                        <span id="cartBadge" class="absolute -top-1 -right-1 bg-gold-500 text-maroon-950 text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+                    </button>
+
+                    <!-- एडमिन व्यवस्थापन बटन -->
+                    <button onclick="openAdminModal()" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-maroon-950 font-bold text-sm shadow-md transition-all">
+                        <i class="fa-solid fa-database"></i>
+                        <span data-i18n="nav_admin">बुकिङ व्यवस्थापन</span>
+                    </button>
+
+                    <!-- मोबाइल मेनु बटन -->
+                    <button id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-lg bg-maroon-900 text-gold-400 hover:bg-maroon-800 transition-colors" aria-label="मेनु खोल्नुहोस्">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- मोबाइल न्याभिगेसन ड्रयर -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-maroon-900 border-t border-gold-500/20 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#home" data-i18n="nav_home" class="mobile-link block px-4 py-2.5 rounded-lg hover:bg-maroon-800 font-medium">गृहपृष्ठ</a>
+            <div data-i18n="mob_rooms_heading" class="px-4 py-1 text-xs font-semibold text-gold-400 uppercase tracking-wider">हाम्रा कोठाहरू</div>
+            <a href="#room-deluxe" data-i18n="mob_deluxe" class="mobile-link block pl-8 pr-4 py-2 rounded-lg hover:bg-maroon-800 text-sm">• डिलक्स रुम (रू. १,०००/रात)</a>
+            <a href="#room-family" data-i18n="mob_family" class="mobile-link block pl-8 pr-4 py-2 rounded-lg hover:bg-maroon-800 text-sm">• फेमिली सुइट (रू. ८००/रात)</a>
+            <a href="#menu" data-i18n="nav_menu" class="mobile-link block px-4 py-2.5 rounded-lg hover:bg-maroon-800 font-medium">रेस्टुरेन्ट / मेनु</a>
+            <a href="#booking" data-i18n="nav_booking" class="mobile-link block px-4 py-2.5 rounded-lg hover:bg-maroon-800 font-medium">कोठा बुकिङ</a>
+            <a href="#contact" data-i18n="nav_contact" class="mobile-link block px-4 py-2.5 rounded-lg hover:bg-maroon-800 font-medium">सम्पर्क</a>
+            <button onclick="toggleLanguage()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-maroon-950 text-gold-400 border border-gold-500/40 font-bold text-sm">
+                <i class="fa-solid fa-globe"></i>
+                <span id="mobileLangLabel">Switch to English (EN)</span>
+            </button>
+            <button onclick="openAdminModal(); closeMobileMenu();" class="w-full mt-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gold-500 text-maroon-950 font-bold shadow">
+                <i class="fa-solid fa-database"></i>
+                <span data-i18n="mob_admin">बुकिङ व्यवस्थापन (ब्याकइन्ड)</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== हिरो सेक्सन ==================== -->
+    <section id="home" class="hero-pattern relative text-white py-24 sm:py-32 px-4">
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-300 text-xs sm:text-sm font-semibold mb-6">
+                <i class="fa-solid fa-star"></i> <span data-i18n="hero_badge">पोखराको मुटुमा नेपाली आतिथ्यको अनुपम अनुभव</span>
+            </span>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight mb-6 drop-shadow-md">
+                <span data-i18n="hero_title_1">नमस्ते रेस्टुरेन्ट</span> <span data-i18n="hero_title_2" class="text-gold-400">एन्ड होटेल</span>
+            </h1>
+            <p data-i18n="hero_desc" class="text-base sm:text-lg md:text-xl text-amber-50/90 max-w-2xl mx-auto mb-10 leading-relaxed">
+                आरामदायी र सफासुग्घर कोठाहरू, अर्ग्यानिक नेपाली परिकारहरू र आत्मीय सेवा। तपाईंको परिवार र साथीभाइसँगको बसाइलाई अविस्मरणीय बनाउन हामी सधैं तत्पर छौं।
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#booking" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-gold-400 to-gold-600 hover:from-gold-300 hover:to-gold-500 text-maroon-950 font-bold text-lg shadow-xl hover:scale-105 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span data-i18n="hero_cta_book">कोठा बुक गर्नुहोस्</span>
+                </a>
+                <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border-2 border-gold-400/70 text-white font-bold text-lg transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-utensils"></i>
+                    <span data-i18n="hero_cta_menu">मेनु हेर्नुहोस्</span>
+                </a>
+            </div>
+        </div>
+        <!-- सजावटी वेभ -->
+        <div class="absolute bottom-0 left-0 right-0 overflow-hidden leading-none">
+            <svg class="relative block w-full h-8 sm:h-12 text-cream" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,119.3,192.4,101.67Z" fill="currentColor"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ==================== विशेष सुविधाहरू (Highlights) ==================== -->
+    <section class="max-w-6xl mx-auto px-4 -mt-6 relative z-20 mb-16">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-amber-100 text-center">
+                <i class="fa-solid fa-bed text-2xl text-maroon-800 mb-2"></i>
+                <h3 data-i18n="hl_1_title" class="font-bold text-sm sm:text-base text-gray-800">२ प्रिमियम कोठा</h3>
+                <p data-i18n="hl_1_sub" class="text-xs text-gray-500 mt-0.5">डिलक्स र फेमिली सुइट</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-amber-100 text-center">
+                <i class="fa-solid fa-bowl-food text-2xl text-maroon-800 mb-2"></i>
+                <h3 data-i18n="hl_2_title" class="font-bold text-sm sm:text-base text-gray-800">ताजा नेपाली खाना</h3>
+                <p data-i18n="hl_2_sub" class="text-xs text-gray-500 mt-0.5">म:म:, थकाली र खाजा सेट</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-amber-100 text-center">
+                <i class="fa-solid fa-wifi text-2xl text-maroon-800 mb-2"></i>
+                <h3 data-i18n="hl_3_title" class="font-bold text-sm sm:text-base text-gray-800">नि:शुल्क वाई-फाई</h3>
+                <p data-i18n="hl_3_sub" class="text-xs text-gray-500 mt-0.5">उच्च गतिको इन्टरनेट</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-amber-100 text-center">
+                <i class="fa-solid fa-clock text-2xl text-maroon-800 mb-2"></i>
+                <h3 data-i18n="hl_4_title" class="font-bold text-sm sm:text-base text-gray-800">२४ घण्टा सेवा</h3>
+                <p data-i18n="hl_4_sub" class="text-xs text-gray-500 mt-0.5">तपाईंको सेवामा सधैं तयार</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== हाम्रा दुइटा कोठाहरू (Rooms Section) ==================== -->
+    <section id="rooms" class="py-16 px-4 max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <span data-i18n="rooms_kicker" class="text-gold-600 font-bold text-sm tracking-wider uppercase">आरामदायी बसाइ</span>
+            <h2 data-i18n="rooms_title" class="text-3xl sm:text-4xl font-extrabold text-maroon-900 mt-1">हाम्रा दुइटा विशेष कोठाहरू</h2>
+            <div class="w-24 h-1 bg-gold-500 mx-auto mt-3 rounded-full"></div>
+            <p data-i18n="rooms_sub" class="text-gray-600 mt-3 max-w-xl mx-auto">तपाईंको आवश्यकता र बजेट अनुसार उत्तम कोठा छनोट गर्नुहोस्।</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- कोठा १: डिलक्स रुम -->
+            <div id="room-deluxe" class="scroll-mt-24 bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-100 hover:shadow-2xl transition-all flex flex-col">
+                <div class="relative h-72 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80" 
+                         alt="डिलक्स रुम" 
+                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                         onerror="this.src='https://placehold.co/800x500/7f1d1d/fbbf24?text=Deluxe+Room'">
+                    <div class="absolute top-4 left-4 bg-green-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-green-200 animate-pulse"></span> <span data-i18n="room_available">उपलब्ध छ</span>
+                    </div>
+                    <div class="absolute bottom-4 right-4 bg-maroon-950/90 backdrop-blur text-gold-400 px-4 py-2 rounded-xl font-bold shadow-lg">
+                        <span data-i18n="deluxe_price_num">रू. १,०००</span> <span data-i18n="per_night" class="text-xs font-normal text-white">/ रात</span>
+                    </div>
+                </div>
+                <div class="p-6 sm:p-8 flex-1 flex flex-col">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 data-i18n="deluxe_title" class="text-2xl font-bold text-maroon-900">१. डिलक्स रुम (Deluxe Room)</h3>
+                        <span data-i18n="deluxe_cap" class="text-xs font-semibold bg-amber-100 text-maroon-900 px-3 py-1 rounded-full">अधिकतम २ जना</span>
+                    </div>
+                    <p data-i18n="deluxe_desc" class="text-gray-600 text-sm sm:text-base mb-6 leading-relaxed">
+                        जोडी वा एकल यात्रुहरूका लागि शान्त, सफा र आधुनिक सुविधाले भरिपूर्ण डिलक्स कोठा। बाल्कोनीबाट पोखराको रमणीय दृश्य हेर्न सकिन्छ।
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6 text-sm text-gray-700">
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-wifi text-gold-600 w-5"></i> <span data-i18n="feat_wifi">नि:शुल्क Wi-Fi</span></div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-snowflake text-gold-600 w-5"></i> <span data-i18n="feat_ac">एसी (AC)</span></div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-bath text-gold-600 w-5"></i> <span data-i18n="feat_bath">एट्याच बाथरूम</span></div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-tv text-gold-600 w-5"></i> <span data-i18n="feat_tv">स्मार्ट टिभी</span></div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-mountain-sun text-gold-600 w-5"></i> <span data-i18n="feat_balcony">बाल्कोनी भ्यू</span></div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-mug-hot text-gold-600 w-5"></i> <span data-i18n="feat_kettle">केटल सुविधा</span></div>
+                    </div>
+                    <button onclick="selectRoomForBooking('deluxe')" class="mt-auto w-full py-3.5 rounded-xl bg-maroon-900 hover:bg-maroon-800 text-gold-400 font-bold text-base shadow-md transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bookmark"></i>
+                        <span data-i18n="deluxe_btn">डिलक्स रुम बुक गर्नुहोस्</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- कोठा २: फेमिली सुइट -->
+            <div id="room-family" class="scroll-mt-24 bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-100 hover:shadow-2xl transition-all flex flex-col">
+                <div class="relative h-72 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" 
+                         alt="फेमिली सुइट" 
+                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                         onerror="this.src='https://placehold.co/800x500/7f1d1d/fbbf24?text=Family+Suite'">
+                    <div class="absolute top-4 left-4 bg-green-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-green-200 animate-pulse"></span> <span data-i18n="room_available">उपलब्ध छ</span>
+                    </div>
+                    <div class="absolute bottom-4 right-4 bg-maroon-950/90 backdrop-blur text-gold-400 px-4 py-2 rounded-xl font-bold shadow-lg">
+                        <span data-i18n="family_price_num">रू. ८००</span> <span data-i18n="per_night" class="text-xs font-normal text-white">/ रात</span>
+                    </div>
+                </div>
+                <div class="p-6 sm:p-8 flex-1 flex flex-col">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 data-i18n="family_title" class="text-2xl font-bold text-maroon-900">२. फेमिली सुइट (Family Suite)</h3>
+                        <span data-i18n="family_cap" class="text-xs font-semibold bg-amber-100 text-maroon-900 px-3 py-1 rounded-full">अधिकतम ४-५ जना</span>
+                    </div>
+                    <p data-i18n="family_desc" class="text-gray-600 text-sm sm:text-base mb-6 leading-relaxed">
+                        परिवार र समूहका लागि फराकिलो र आरामदायी सुइट। दुईवटा डबल बेड, बैठक क्षेत्र र बिहानको नि:शुल्क नेपाली नास्ता समावेश छ।
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6 text-sm text-gray-700">
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-wifi text-gold-600 w-5"></i> <span data-i18n="feat_wifi">नि:शुल्क Wi-Fi</span></div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-snowflake text-gold-600 w-5"></i> <span data-i18n="feat_ac">एसी (AC)</span></div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-bed text-gold-600 w-5"></i> <span data-i18n="feat_2beds">२ डबल बेड</span></div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-couch text-gold-600 w-5"></i> <span data-i18n="feat_sofa">बैठक क्षेत्र</span></div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-utensils text-gold-600 w-5"></i> <span data-i18n="feat_breakfast">नास्ता सहित</span></div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-bath text-gold-600 w-5"></i> <span data-i18n="feat_water">तातो/चिसो पानी</span></div>
+                    </div>
+                    <button onclick="selectRoomForBooking('family')" class="mt-auto w-full py-3.5 rounded-xl bg-maroon-900 hover:bg-maroon-800 text-gold-400 font-bold text-base shadow-md transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bookmark"></i>
+                        <span data-i18n="family_btn">फेमिली सुइट बुक गर्नुहोस्</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== रेस्टुरेन्ट मेनु सेक्सन ==================== -->
+    <section id="menu" class="py-16 bg-amber-50/70 border-y border-amber-200/60 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-10">
+                <span data-i18n="menu_kicker" class="text-gold-600 font-bold text-sm tracking-wider uppercase">स्वादिष्ट परिकार</span>
+                <h2 data-i18n="menu_title" class="text-3xl sm:text-4xl font-extrabold text-maroon-900 mt-1">रेस्टुरेन्ट मेनु</h2>
+                <div class="w-24 h-1 bg-gold-500 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <!-- क्याटेगोरी फिल्टर बटनहरू -->
+            <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10" id="menuFilters">
+                <button data-category="all" data-i18n="cat_all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-bold bg-maroon-900 text-gold-400 shadow transition-all">सबै</button>
+                <button data-category="snacks" data-i18n="cat_snacks" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white text-maroon-900 border border-amber-200 hover:bg-amber-100 transition-all">खाजा / नास्ता</button>
+                <button data-category="main" data-i18n="cat_main" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white text-maroon-900 border border-amber-200 hover:bg-amber-100 transition-all">मुख्य खाना</button>
+                <button data-category="drinks" data-i18n="cat_drinks" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white text-maroon-900 border border-amber-200 hover:bg-amber-100 transition-all">पेय पदार्थ</button>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-amber-100 text-center">
+                <i class="fa-solid fa-bowl-food text-2xl text-maroon-800 mb-2"></i>
+                <h3 class="font-bold text-sm sm:text-base text-gray-800">ताजा नेपाली खाना</h3>
+                <p class="text-xs text-gray-500 mt-0.5">म:म:, थकाली र खाजा सेट</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-amber-100 text-center">
+                <i class="fa-solid fa-wifi text-2xl text-maroon-800 mb-2"></i>
+                <h3 class="font-bold text-sm sm:text-base text-gray-800">नि:शुल्क वाई-फाई</h3>
+                <p class="text-xs text-gray-500 mt-0.5">उच्च गतिको इन्टरनेट</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-amber-100 text-center">
+                <i class="fa-solid fa-clock text-2xl text-maroon-800 mb-2"></i>
+                <h3 class="font-bold text-sm sm:text-base text-gray-800">२४ घण्टा सेवा</h3>
+                <p class="text-xs text-gray-500 mt-0.5">तपाईंको सेवामा सधैं तयार</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== हाम्रा दुइटा कोठाहरू (Rooms Section) ==================== -->
+    <section id="rooms" class="py-16 px-4 max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-gold-600 font-bold text-sm tracking-wider uppercase">आरामदायी बसाइ</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-maroon-900 mt-1">हाम्रा दुइटा विशेष कोठाहरू</h2>
+            <div class="w-24 h-1 bg-gold-500 mx-auto mt-3 rounded-full"></div>
+            <p class="text-gray-600 mt-3 max-w-xl mx-auto">तपाईंको आवश्यकता र बजेट अनुसार उत्तम कोठा छनोट गर्नुहोस्।</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- कोठा १: डिलक्स रुम -->
+            <div id="room-deluxe" class="scroll-mt-24 bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-100 hover:shadow-2xl transition-all flex flex-col">
+                <div class="relative h-72 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80" 
+                         alt="डिलक्स रुम" 
+                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                         onerror="this.src='https://placehold.co/800x500/7f1d1d/fbbf24?text=Deluxe+Room'">
+                    <div class="absolute top-4 left-4 bg-green-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-green-200 animate-pulse"></span> उपलब्ध छ
+                    </div>
+                    <div class="absolute bottom-4 right-4 bg-maroon-950/90 backdrop-blur text-gold-400 px-4 py-2 rounded-xl font-bold shadow-lg">
+                        रू. १,००० <span class="text-xs font-normal text-white">/ रात</span>
+                    </div>
+                </div>
+                <div class="p-6 sm:p-8 flex-1 flex flex-col">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-2xl font-bold text-maroon-900">१. डिलक्स रुम (Deluxe Room)</h3>
+                        <span class="text-xs font-semibold bg-amber-100 text-maroon-900 px-3 py-1 rounded-full">अधिकतम २ जना</span>
+                    </div>
+                    <p class="text-gray-600 text-sm sm:text-base mb-6 leading-relaxed">
+                        जोडी वा एकल यात्रुहरूका लागि शान्त, सफा र आधुनिक सुविधाले भरिपूर्ण डिलक्स कोठा। बाल्कोनीबाट पोखराको रमणीय दृश्य हेर्न सकिन्छ।
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6 text-sm text-gray-700">
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-wifi text-gold-600 w-5"></i> नि:शुल्क Wi-Fi</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-snowflake text-gold-600 w-5"></i> एसी (AC)</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-bath text-gold-600 w-5"></i> एट्याच बाथरूम</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-tv text-gold-600 w-5"></i> स्मार्ट टिभी</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-mountain-sun text-gold-600 w-5"></i> बाल्कोनी भ्यू</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-mug-hot text-gold-600 w-5"></i> केटल सुविधा</div>
+                    </div>
+                    <button onclick="selectRoomForBooking('deluxe')" class="mt-auto w-full py-3.5 rounded-xl bg-maroon-900 hover:bg-maroon-800 text-gold-400 font-bold text-base shadow-md transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bookmark"></i>
+                        <span>डिलक्स रुम बुक गर्नुहोस्</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- कोठा २: फेमिली सुइट -->
+            <div id="room-family" class="scroll-mt-24 bg-white rounded-3xl overflow-hidden shadow-lg border border-amber-100 hover:shadow-2xl transition-all flex flex-col">
+                <div class="relative h-72 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" 
+                         alt="फेमिली सुइट" 
+                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                         onerror="this.src='https://placehold.co/800x500/7f1d1d/fbbf24?text=Family+Suite'">
+                    <div class="absolute top-4 left-4 bg-green-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-green-200 animate-pulse"></span> उपलब्ध छ
+                    </div>
+                    <div class="absolute bottom-4 right-4 bg-maroon-950/90 backdrop-blur text-gold-400 px-4 py-2 rounded-xl font-bold shadow-lg">
+                        रू. ८०० <span class="text-xs font-normal text-white">/ रात</span>
+                    </div>
+                </div>
+                <div class="p-6 sm:p-8 flex-1 flex flex-col">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-2xl font-bold text-maroon-900">२. फेमिली सुइट (Family Suite)</h3>
+                        <span class="text-xs font-semibold bg-amber-100 text-maroon-900 px-3 py-1 rounded-full">अधिकतम ४-५ जना</span>
+                    </div>
+                    <p class="text-gray-600 text-sm sm:text-base mb-6 leading-relaxed">
+                        परिवार र समूहका लागि फराकिलो र आरामदायी सुइट। दुईवटा डबल बेड, बैठक क्षेत्र र बिहानको नि:शुल्क नेपाली नास्ता समावेश छ।
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6 text-sm text-gray-700">
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-wifi text-gold-600 w-5"></i> नि:शुल्क Wi-Fi</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-snowflake text-gold-600 w-5"></i> एसी (AC)</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-bed text-gold-600 w-5"></i> २ डबल बेड</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-couch text-gold-600 w-5"></i> बैठक क्षेत्र</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-utensils text-gold-600 w-5"></i> नास्ता सहित</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-bath text-gold-600 w-5"></i> तातो/चिसो पानी</div>
+                    </div>
+                    <button onclick="selectRoomForBooking('family')" class="mt-auto w-full py-3.5 rounded-xl bg-maroon-900 hover:bg-maroon-800 text-gold-400 font-bold text-base shadow-md transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bookmark"></i>
+                        <span>फेमिली सुइट बुक गर्नुहोस्</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== रेस्टुरेन्ट मेनु सेक्सन ==================== -->
+    <section id="menu" class="py-16 bg-amber-50/70 border-y border-amber-200/60 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-gold-600 font-bold text-sm tracking-wider uppercase">स्वादिष्ट परिकार</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-maroon-900 mt-1">रेस्टुरेन्ट मेनु</h2>
+                <div class="w-24 h-1 bg-gold-500 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <!-- क्याटेगोरी फिल्टर बटनहरू -->
+            <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10" id="menuFilters">
+                <button data-category="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-bold bg-maroon-900 text-gold-400 shadow transition-all">सबै</button>
+                <button data-category="snacks" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white text-maroon-900 border border-amber-200 hover:bg-amber-100 transition-all">खाजा / नास्ता</button>
+                <button data-category="main" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white text-maroon-900 border border-amber-200 hover:bg-amber-100 transition-all">मुख्य खाना</button>
+                <button data-category="drinks" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white text-maroon-900 border border-amber-200 hover:bg-amber-100 transition-all">पेय पदार्थ</button>
+            </div>
+
+            <!-- मेनु आइटम ग्रिड -->
+            <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- JS बाट आइटमहरू लोड हुनेछन् -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== कोठा बुकिङ फारम सेक्सन ==================== -->
+    <section id="booking" class="py-16 px-4 max-w-5xl mx-auto">
+        <div class="bg-white rounded-3xl shadow-xl border border-amber-200 overflow-hidden">
+            <div class="bg-maroon-950 text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 data-i18n="booking_title" class="text-2xl sm:text-3xl font-bold text-gold-400">अनलाइन कोठा बुकिङ</h2>
+                    <p data-i18n="booking_sub" class="text-amber-100/80 text-sm mt-1">फारम भर्नुहोस् र तुरुन्तै बुकिङ पुष्टि आईडी प्राप्त गर्नुहोस्।</p>
+                </div>
+                <div class="bg-maroon-900 px-4 py-2 rounded-xl border border-gold-500/30 text-sm flex items-center gap-2">
+                    <span id="backendStatusDot" class="w-2.5 h-2.5 rounded-full bg-green-400"></span>
+                    <span id="backendStatusText" data-i18n="backend_connected" class="text-amber-100 font-medium">ब्याकइन्ड जोडिएको छ</span>
+                </div>
+            </div>
+
+            <form id="bookingForm" class="p-6 sm:p-8 space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label data-i18n="lbl_select_room" class="block text-sm font-bold text-gray-700 mb-2">कोठा छान्नुहोस् *</label>
+                        <select id="bookingRoom" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 focus:border-maroon-900 outline-none bg-cream">
+                            <option value="deluxe" data-price="1000" data-i18n="opt_deluxe">डिलक्स रुम (रू. १,००० / रात)</option>
+                            <option value="family" data-price="800" data-i18n="opt_family">फेमिली सुइट (रू. ८०० / रात)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label data-i18n="lbl_guests" class="block text-sm font-bold text-gray-700 mb-2">पाहुना संख्या *</label>
+                        <input type="number" id="bookingGuests" min="1" max="5" value="2" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 outline-none bg-cream">
+                    </div>
+                    <div>
+                        <label data-i18n="lbl_checkin" class="block text-sm font-bold text-gray-700 mb-2">चेक-इन मिति (आउने) *</label>
+                        <input type="date" id="checkInDate" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 outline-none bg-cream">
+                    </div>
+                    <div>
+                        <label data-i18n="lbl_checkout" class="block text-sm font-bold text-gray-700 mb-2">चेक-आउट मिति (फर्कने) *</label>
+                        <input type="date" id="checkOutDate" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 outline-none bg-cream">
+                    </div>
+                    <div>
+                        <label data-i18n="lbl_guest_name" class="block text-sm font-bold text-gray-700 mb-2">पाहुनाको पूरा नाम *</label>
+                        <input type="text" id="guestName" data-i18n-placeholder="ph_guest_name" placeholder="जस्तै: राम बहादुर थापा" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 outline-none bg-cream">
+                    </div>
+                    <div>
+                        <label data-i18n="lbl_phone" class="block text-sm font-bold text-gray-700 mb-2">फोन नम्बर *</label>
+                        <input type="tel" id="guestPhone" data-i18n-placeholder="ph_phone" placeholder="९८XXXXXXXX" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 outline-none bg-cream">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label data-i18n="lbl_email" class="block text-sm font-bold text-gray-700 mb-2">इमेल ठेगाना</label>
+                        <input type="email" id="guestEmail" placeholder="example@email.com" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 outline-none bg-cream">
+                    </div>
+                </div>
+
+                <!-- जम्मा रकम गणना बक्स -->
+                <div class="bg-amber-50 rounded-2xl p-5 border border-gold-400/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-sm text-gray-600 block"><span data-i18n="lbl_duration">बसाइ अवधि:</span> <strong id="calcNights" class="text-maroon-900">१ रात</strong></span>
+                        <span data-i18n="lbl_tax_note" class="text-xs text-gray-500">कर र सेवा शुल्क सहित अनुमानित जम्मा रकम</span>
+                    </div>
+                    <div class="text-right">
+                        <span data-i18n="lbl_total" class="text-xs text-gray-500 block">जम्मा रकम</span>
+                        <span id="calcTotal" class="text-2xl sm:text-3xl font-extrabold text-maroon-900">रू. १,०००</span>
+                    </div>
+                </div>
+
+                <button type="submit" id="bookingSubmitBtn" class="w-full py-4 rounded-xl bg-gradient-to-r from-green-700 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold text-lg shadow-lg transition-all flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span data-i18n="btn_confirm_booking">बुकिङ पक्का गर्नुहोस् (WhatsApp)</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== सम्पर्क सेक्सन ==================== -->
+    <section id="contact" class="py-16 bg-amber-50/50 border-t border-amber-200/60 px-4">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <!-- सम्पर्क विवरण -->
+            <div>
+                <span data-i18n="contact_kicker" class="text-gold-600 font-bold text-sm tracking-wider uppercase">सम्पर्क गर्नुहोस्</span>
+                <h2 data-i18n="contact_title" class="text-3xl font-extrabold text-maroon-900 mt-1 mb-4">हामीलाई भेट्नुहोस् वा सन्देश पठाउनुहोस्</h2>
+                <p data-i18n="contact_desc" class="text-gray-600 mb-8 leading-relaxed">
+                    होटेल बुकिङ, पार्टी अर्डर वा अन्य कुनै जिज्ञासा भएमा तलको सम्पर्क माध्यम वा फारम मार्फत हामीलाई सिधै सन्देश पठाउन सक्नुहुन्छ।
+                </p>
+
+                <div class="space-y-5">
+                    <div class="flex items-start gap-4 bg-white p-4 rounded-2xl shadow-sm border border-amber-100">
+                        <div class="w-12 h-12 rounded-xl bg-maroon-900 text-gold-400 flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4 data-i18n="lbl_address" class="font-bold text-gray-800">ठेगाना</h4>
+                            <p class="text-gray-600 text-sm">Hariyokharka Hospital ward 15-kaski</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 bg-white p-4 rounded-2xl shadow-sm border border-amber-100">
+                        <div class="w-12 h-12 rounded-xl bg-maroon-900 text-gold-400 flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4 data-i18n="lbl_phone_title" class="font-bold text-gray-800">फोन नम्बर</h4>
+                            <p class="text-gray-600 text-sm">
+                                <a href="tel:9814148755" class="hover:text-maroon-900 hover:underline font-medium">9814148755</a> / 
+                                <a href="tel:9806798282" class="hover:text-maroon-900 hover:underline font-medium">9806798282</a>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 bg-white p-4 rounded-2xl shadow-sm border border-amber-100">
+                        <div class="w-12 h-12 rounded-xl bg-maroon-900 text-gold-400 flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 data-i18n="lbl_email_title" class="font-bold text-gray-800">इमेल</h4>
+                            <p class="text-gray-600 text-sm">
+                                <a href="mailto:hneupane496@gmail.com" class="hover:text-maroon-900 hover:underline font-medium">hneupane496@gmail.com</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- सम्पर्क फारम -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-amber-100">
+                <h3 data-i18n="contact_form_title" class="text-xl font-bold text-maroon-900 mb-6">सन्देश पठाउनुहोस्</h3>
+                <form id="contactForm" class="space-y-4">
+                    <div>
+                        <label data-i18n="lbl_your_name" class="block text-sm font-bold text-gray-700 mb-1.5">तपाईंको नाम *</label>
+                        <input type="text" id="contactName" required data-i18n-placeholder="ph_full_name" placeholder="पूरा नाम" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 outline-none bg-cream">
+                    </div>
+                    <div>
+                        <label data-i18n="lbl_contact_info" class="block text-sm font-bold text-gray-700 mb-1.5">फोन वा इमेल *</label>
+                        <input type="text" id="contactInfo" required data-i18n-placeholder="ph_contact_info" placeholder="९८XXXXXXXX वा email@example.com" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 outline-none bg-cream">
+                    </div>
+                    <div>
+                        <label data-i18n="lbl_message" class="block text-sm font-bold text-gray-700 mb-1.5">तपाईंको सन्देश *</label>
+                        <textarea id="contactMessage" rows="4" required data-i18n-placeholder="ph_message" placeholder="आफ्नो जिज्ञासा वा सुझाव यहाँ लेख्नुहोस्..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 outline-none bg-cream resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold shadow transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span data-i18n="btn_send_msg">सन्देश पठाउनुहोस् (WhatsApp)</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== फुटर ==================== -->
+    <footer class="bg-maroon-950 text-amber-100/80 py-12 px-4 border-t border-gold-500/30">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+            <div>
+                <h4 data-i18n="footer_brand" class="text-xl font-bold text-gold-400 mb-3">नमस्ते रेस्टुरेन्ट एन्ड होटेल</h4>
+                <p data-i18n="footer_desc" class="text-sm leading-relaxed">हरियोखर्क हस्पिटल, वडा १५, कास्की (Hariyokharka Hospital ward 15-kaski) मा अवस्थित हाम्रो होटेल र रेस्टुरेन्टमा तपाईंलाई हार्दिक स्वागत छ। नेपाली स्वाद र न्यानो आतिथ्यको भरपर्दो गन्तव्य।</p>
+            </div>
+            <div>
+                <h4 data-i18n="footer_links" class="text-lg font-bold text-white mb-3">छिटो लिङ्कहरू</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#home" data-i18n="nav_home" class="hover:text-gold-400">गृहपृष्ठ</a></li>
+                    <li><a href="#room-deluxe" data-i18n="footer_deluxe" class="hover:text-gold-400">डिलक्स रुम (रू. १,०००)</a></li>
+                    <li><a href="#room-family" data-i18n="footer_family" class="hover:text-gold-400">फेमिली सुइट (रू. ८००)</a></li>
+                    <li><a href="#menu" data-i18n="nav_menu" class="hover:text-gold-400">रेस्टुरेन्ट मेनु</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 data-i18n="footer_hours_title" class="text-lg font-bold text-white mb-3">खुल्ने समय र सम्पर्क</h4>
+                <ul class="space-y-2 text-sm">
+                    <li data-i18n="footer_res_hours">रेस्टुरेन्ट: बिहान ६:३० - राती १०:३० बजे</li>
+                    <li data-i18n="footer_hotel_hours">होटेल रिसेप्सन: २४ सै घण्टा खुल्ला</li>
+                    <li><span data-i18n="footer_loc_lbl">स्थान:</span> Hariyokharka Hospital ward 15-kaski</li>
+                    <li><span data-i18n="footer_phone_lbl">फोन:</span> <a href="tel:9814148755" class="hover:text-gold-400 underline">9814148755</a>, <a href="tel:9806798282" class="hover:text-gold-400 underline">9806798282</a></li>
+                    <li><span data-i18n="footer_email_lbl">इमेल:</span> <a href="mailto:hneupane496@gmail.com" class="hover:text-gold-400 underline">hneupane496@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div data-i18n="footer_copy" class="max-w-7xl mx-auto pt-6 border-t border-white/10 text-center text-xs text-amber-100/60">
+            © २०२६ नमस्ते रेस्टुरेन्ट एन्ड होटेल, Hariyokharka Hospital ward 15-kaski। सर्वाधिकार सुरक्षित।
+        </div>
+    </footer>
+
+    <!-- ==================== कार्ट मोडल (Food Order) ==================== -->
+    <div id="cartModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="bg-maroon-950 text-white p-5 flex items-center justify-between">
+                <h3 class="text-lg font-bold text-gold-400 flex items-center gap-2">
+                    <i class="fa-solid fa-basket-shopping"></i> <span data-i18n="cart_title">तपाईंको खाना अर्डर</span>
+                </h3>
+                <button onclick="closeCartModal()" class="text-white/80 hover:text-gold-400 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="cartItemsList" class="p-5 overflow-y-auto flex-1 space-y-3">
+                <!-- कार्ट आइटमहरू -->
+            </div>
+            <div class="p-5 border-t border-gray-200 bg-amber-50/60 space-y-3">
+                <div class="flex justify-between items-center text-lg font-bold text-maroon-900">
+                    <span data-i18n="cart_total_lbl">जम्मा रकम:</span>
+                    <span id="cartTotalAmount">रू. ०</span>
+                </div>
+                <input type="text" id="orderCustomerName" data-i18n-placeholder="ph_order_customer" placeholder="तपाईंको नाम / कोठा नं. (जस्तै: डिलक्स रुम)" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm outline-none focus:ring-2 focus:ring-gold-500">
+                <button onclick="submitFoodOrder()" class="w-full py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold shadow transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span data-i18n="btn_confirm_order">अर्डर पक्का गर्नुहोस् (WhatsApp)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== एडमिन / बुकिङ व्यवस्थापन ड्यासबोर्ड ==================== -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-cream rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-gold-500/40">
+            <div class="bg-maroon-950 text-white p-5 flex items-center justify-between">
+                <div>
+                    <h3 class="text-xl font-bold text-gold-400 flex items-center gap-2">
+                        <i class="fa-solid fa-database"></i> <span data-i18n="admin_title">बुकिङ व्यवस्थापन (ब्याकइन्ड ड्यासबोर्ड)</span>
+                    </h3>
+                    <p data-i18n="admin_sub" class="text-xs text-amber-100/70 mt-0.5">रियल-टाइम कोठा बुकिङ, खाना अर्डर र सम्पर्क सन्देशहरू</p>
+                </div>
+                <button onclick="closeAdminModal()" class="p-2 rounded-lg bg-maroon-900 hover:bg-maroon-800 text-gold-400"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+
+            <!-- ट्याबहरू -->
+            <div class="flex border-b border-gray-200 bg-white px-4 overflow-x-auto">
+                <button onclick="switchAdminTab('bookings')" id="tabBookings" data-i18n="tab_bookings" class="admin-tab px-5 py-3.5 text-sm font-bold border-b-2 border-maroon-900 text-maroon-900 whitespace-nowrap">कोठा बुकिङहरू</button>
+                <button onclick="switchAdminTab('orders')" id="tabOrders" data-i18n="tab_orders" class="admin-tab px-5 py-3.5 text-sm font-bold border-b-2 border-transparent text-gray-500 hover:text-maroon-900 whitespace-nowrap">खाना अर्डरहरू</button>
+                <button onclick="switchAdminTab('messages')" id="tabMessages" data-i18n="tab_messages" class="admin-tab px-5 py-3.5 text-sm font-bold border-b-2 border-transparent text-gray-500 hover:text-maroon-900 whitespace-nowrap">सम्पर्क सन्देशहरू</button>
+            </div>
+                <div class="bg-maroon-900 px-4 py-2 rounded-xl border border-gold-500/30 text-sm flex items-center gap-2">
+                    <span id="backendStatusDot" class="w-2.5 h-2.5 rounded-full bg-green-400"></span>
+                    <span id="backendStatusText" class="text-amber-100 font-medium">ब्याकइन्ड जोडिएको छ</span>
+                </div>
+            </div>
+
+            <form id="bookingForm" class="p-6 sm:p-8 space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">कोठा छान्नुहोस् *</label>
+                        <select id="bookingRoom" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 focus:border-maroon-900 outline-none bg-cream">
+                            <option value="deluxe" data-price="1000">डिलक्स रुम (रू. १,००० / रात)</option>
+                            <option value="family" data-price="800">फेमिली सुइट (रू. ८०० / रात)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">पाहुना संख्या *</label>
+                        <input type="number" id="bookingGuests" min="1" max="5" value="2" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 outline-none bg-cream">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">चेक-इन मिति (आउने) *</label>
+                        <input type="date" id="checkInDate" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 outline-none bg-cream">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">चेक-आउट मिति (फर्कने) *</label>
+                        <input type="date" id="checkOutDate" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 outline-none bg-cream">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">पाहुनाको पूरा नाम *</label>
+                        <input type="text" id="guestName" placeholder="जस्तै: राम बहादुर थापा" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 outline-none bg-cream">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">फोन नम्बर *</label>
+                        <input type="tel" id="guestPhone" placeholder="९८XXXXXXXX" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 outline-none bg-cream">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-bold text-gray-700 mb-2">इमेल ठेगाना</label>
+                        <input type="email" id="guestEmail" placeholder="example@email.com" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 outline-none bg-cream">
+                    </div>
+                </div>
+
+                <!-- जम्मा रकम गणना बक्स -->
+                <div class="bg-amber-50 rounded-2xl p-5 border border-gold-400/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-sm text-gray-600 block">बसाइ अवधि: <strong id="calcNights" class="text-maroon-900">१ रात</strong></span>
+                        <span class="text-xs text-gray-500">कर र सेवा शुल्क सहित अनुमानित जम्मा रकम</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-gray-500 block">जम्मा रकम</span>
+                        <span id="calcTotal" class="text-2xl sm:text-3xl font-extrabold text-maroon-900">रू. १,०००</span>
+                    </div>
+                </div>
+
+                <button type="submit" id="bookingSubmitBtn" class="w-full py-4 rounded-xl bg-gradient-to-r from-maroon-900 to-maroon-800 hover:from-maroon-800 hover:to-maroon-900 text-gold-400 font-bold text-lg shadow-lg transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>बुकिङ पक्का गर्नुहोस्</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== सम्पर्क सेक्सन ==================== -->
+    <section id="contact" class="py-16 bg-amber-50/50 border-t border-amber-200/60 px-4">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <!-- सम्पर्क विवरण -->
+            <div>
+                <span class="text-gold-600 font-bold text-sm tracking-wider uppercase">सम्पर्क गर्नुहोस्</span>
+                <h2 class="text-3xl font-extrabold text-maroon-900 mt-1 mb-4">हामीलाई भेट्नुहोस् वा सन्देश पठाउनुहोस्</h2>
+                <p class="text-gray-600 mb-8 leading-relaxed">
+                    होटेल बुकिङ, पार्टी अर्डर वा अन्य कुनै जिज्ञासा भएमा तलको सम्पर्क माध्यम वा फारम मार्फत हामीलाई सिधै सन्देश पठाउन सक्नुहुन्छ।
+                </p>
+
+                <div class="space-y-5">
+                    <div class="flex items-start gap-4 bg-white p-4 rounded-2xl shadow-sm border border-amber-100">
+                        <div class="w-12 h-12 rounded-xl bg-maroon-900 text-gold-400 flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">ठेगाना</h4>
+                            <p class="text-gray-600 text-sm">हरियोखर्क हस्पिटल, वडा १५, कास्की (Hariyokharka Hospital ward 15-kaski)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 bg-white p-4 rounded-2xl shadow-sm border border-amber-100">
+                        <div class="w-12 h-12 rounded-xl bg-maroon-900 text-gold-400 flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">फोन नम्बर</h4>
+                            <p class="text-gray-600 text-sm">
+                                <a href="tel:9814148755" class="hover:text-maroon-900 hover:underline font-medium">9814148755</a> / 
+                                <a href="tel:9806798282" class="hover:text-maroon-900 hover:underline font-medium">9806798282</a>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 bg-white p-4 rounded-2xl shadow-sm border border-amber-100">
+                        <div class="w-12 h-12 rounded-xl bg-maroon-900 text-gold-400 flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">इमेल</h4>
+                            <p class="text-gray-600 text-sm">
+                                <a href="mailto:hneupane496@gmail.com" class="hover:text-maroon-900 hover:underline font-medium">hneupane496@gmail.com</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- सम्पर्क फारम -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-amber-100">
+                <h3 class="text-xl font-bold text-maroon-900 mb-6">सन्देश पठाउनुहोस्</h3>
+                <form id="contactForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1.5">तपाईंको नाम *</label>
+                        <input type="text" id="contactName" required placeholder="पूरा नाम" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 outline-none bg-cream">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1.5">फोन वा इमेल *</label>
+                        <input type="text" id="contactInfo" required placeholder="९८XXXXXXXX वा email@example.com" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 outline-none bg-cream">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1.5">तपाईंको सन्देश *</label>
+                        <textarea id="contactMessage" rows="4" required placeholder="आफ्नो जिज्ञासा वा सुझाव यहाँ लेख्नुहोस्..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 outline-none bg-cream resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-maroon-900 hover:bg-maroon-800 text-gold-400 font-bold shadow transition-colors">
+                        सन्देश पठाउनुहोस्
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== फुटर ==================== -->
+    <footer class="bg-maroon-950 text-amber-100/80 py-12 px-4 border-t border-gold-500/30">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+            <div>
+                <h4 class="text-xl font-bold text-gold-400 mb-3">नमस्ते रेस्टुरेन्ट एन्ड होटेल</h4>
+                <p class="text-sm leading-relaxed">हरियोखर्क हस्पिटल, वडा १५, कास्की (Hariyokharka Hospital ward 15-kaski) मा अवस्थित हाम्रो होटेल र रेस्टुरेन्टमा तपाईंलाई हार्दिक स्वागत छ। नेपाली स्वाद र न्यानो आतिथ्यको भरपर्दो गन्तव्य।</p>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold text-white mb-3">छिटो लिङ्कहरू</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#home" class="hover:text-gold-400">गृहपृष्ठ</a></li>
+                    <li><a href="#room-deluxe" class="hover:text-gold-400">डिलक्स रुम (रू. १,०००)</a></li>
+                    <li><a href="#room-family" class="hover:text-gold-400">फेमिली सुइट (रू. ८००)</a></li>
+                    <li><a href="#menu" class="hover:text-gold-400">रेस्टुरेन्ट मेनु</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold text-white mb-3">खुल्ने समय र सम्पर्क</h4>
+                <ul class="space-y-2 text-sm">
+                    <li>रेस्टुरेन्ट: बिहान ६:३० - राती १०:३० बजे</li>
+                    <li>होटेल रिसेप्सन: २४ सै घण्टा खुल्ला</li>
+                    <li>स्थान: Hariyokharka Hospital ward 15-kaski</li>
+                    <li>फोन: <a href="tel:9814148755" class="hover:text-gold-400 underline">9814148755</a>, <a href="tel:9806798282" class="hover:text-gold-400 underline">9806798282</a></li>
+                    <li>इमेल: <a href="mailto:hneupane496@gmail.com" class="hover:text-gold-400 underline">hneupane496@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-6 border-t border-white/10 text-center text-xs text-amber-100/60">
+            © २०२६ नमस्ते रेस्टुरेन्ट एन्ड होटेल, Hariyokharka Hospital ward 15-kaski। सर्वाधिकार सुरक्षित।
+        </div>
+    </footer>
+
+    <!-- ==================== कार्ट मोडल (Food Order) ==================== -->
+    <div id="cartModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="bg-maroon-950 text-white p-5 flex items-center justify-between">
+                <h3 class="text-lg font-bold text-gold-400 flex items-center gap-2">
+                    <i class="fa-solid fa-basket-shopping"></i> तपाईंको खाना अर्डर
+                </h3>
+                <button onclick="closeCartModal()" class="text-white/80 hover:text-gold-400 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="cartItemsList" class="p-5 overflow-y-auto flex-1 space-y-3">
+                <!-- कार्ट आइटमहरू -->
+            </div>
+            <div class="p-5 border-t border-gray-200 bg-amber-50/60 space-y-3">
+                <div class="flex justify-between items-center text-lg font-bold text-maroon-900">
+                    <span>जम्मा रकम:</span>
+                    <span id="cartTotalAmount">रू. ०</span>
+                </div>
+                <input type="text" id="orderCustomerName" placeholder="तपाईंको नाम / कोठा नं. (जस्तै: डिलक्स रुम)" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm outline-none focus:ring-2 focus:ring-gold-500">
+                <button onclick="submitFoodOrder()" class="w-full py-3 rounded-xl bg-maroon-900 hover:bg-maroon-800 text-gold-400 font-bold shadow transition-colors">
+                    अर्डर पक्का गर्नुहोस्
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== एडमिन / बुकिङ व्यवस्थापन ड्यासबोर्ड ==================== -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-cream rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-gold-500/40">
+            <div class="bg-maroon-950 text-white p-5 flex items-center justify-between">
+                <div>
+                    <h3 class="text-xl font-bold text-gold-400 flex items-center gap-2">
+                        <i class="fa-solid fa-database"></i> बुकिङ व्यवस्थापन (ब्याकइन्ड ड्यासबोर्ड)
+                    </h3>
+                    <p class="text-xs text-amber-100/70 mt-0.5">रियल-टाइम कोठा बुकिङ, खाना अर्डर र सम्पर्क सन्देशहरू</p>
+                </div>
+                <button onclick="closeAdminModal()" class="p-2 rounded-lg bg-maroon-900 hover:bg-maroon-800 text-gold-400"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+
+            <!-- ट्याबहरू -->
+            <div class="flex border-b border-gray-200 bg-white px-4 overflow-x-auto">
+                <button onclick="switchAdminTab('bookings')" id="tabBookings" class="admin-tab px-5 py-3.5 text-sm font-bold border-b-2 border-maroon-900 text-maroon-900 whitespace-nowrap">कोठा बुकिङहरू</button>
+                <button onclick="switchAdminTab('orders')" id="tabOrders" class="admin-tab px-5 py-3.5 text-sm font-bold border-b-2 border-transparent text-gray-500 hover:text-maroon-900 whitespace-nowrap">खाना अर्डरहरू</button>
+                <button onclick="switchAdminTab('messages')" id="tabMessages" class="admin-tab px-5 py-3.5 text-sm font-bold border-b-2 border-transparent text-gray-500 hover:text-maroon-900 whitespace-nowrap">सम्पर्क सन्देशहरू</button>
+            </div>
+
+            <!-- कन्टेन्ट एरिया -->
+            <div class="p-5 overflow-y-auto flex-1">
+                <div id="adminBookingsList" class="space-y-4"></div>
+                <div id="adminOrdersList" class="space-y-4 hidden"></div>
+                <div id="adminMessagesList" class="space-y-4 hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JavaScript र Firebase ब्याकइन्ड ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const WHATSAPP_NUMBER = '9779814148755';
+        let currentLang = localStorage.getItem('namaste_lang') || 'ne';
+
+        // द्विभाषिक शब्दकोश (Nepali / English Translation Dictionary)
+        const translations = {
+            ne: {
+                brand_name: "नमस्ते रेस्टुरेन्ट",
+                brand_sub: "एन्ड होटेल • पोखरा",
+                nav_home: "गृहपृष्ठ",
+                nav_rooms: "कोठाहरू",
+                nav_all_rooms: "सबै कोठाहरू",
+                nav_all_rooms_sub: "सुविधा र मूल्य तुलना गर्नुहोस्",
+                nav_deluxe: "१. डिलक्स रुम",
+                nav_family: "२. फेमिली सुइट",
+                deluxe_price_tag: "रू. १,००० / रात",
+                family_price_tag: "रू. ८०० / रात",
+                nav_menu: "रेस्टुरेन्ट / मेनु",
+                nav_booking: "कोठा बुकिङ",
+                nav_contact: "सम्पर्क",
+                nav_admin: "बुकिङ व्यवस्थापन",
+                mob_rooms_heading: "हाम्रा कोठाहरू",
+                mob_deluxe: "• डिलक्स रुम (रू. १,०००/रात)",
+                mob_family: "• फेमिली सुइट (रू. ८००/रात)",
+                mob_admin: "बुकिङ व्यवस्थापन (ब्याकइन्ड)",
+                hero_badge: "पोखराको मुटुमा नेपाली आतिथ्यको अनुपम अनुभव",
+                hero_title_1: "नमस्ते रेस्टुरेन्ट",
+                hero_title_2: "एन्ड होटेल",
+                hero_desc: "आरामदायी र सफासुग्घर कोठाहरू, अर्ग्यानिक नेपाली परिकारहरू र आत्मीय सेवा। तपाईंको परिवार र साथीभाइसँगको बसाइलाई अविस्मरणीय बनाउन हामी सधैं तत्पर छौं।",
+                hero_cta_book: "कोठा बुक गर्नुहोस्",
+                hero_cta_menu: "मेनु हेर्नुहोस्",
+                hl_1_title: "२ प्रिमियम कोठा",
+                hl_1_sub: "डिलक्स र फेमिली सुइट",
+                hl_2_title: "ताजा नेपाली खाना",
+                hl_2_sub: "म:म:, थकाली र खाजा सेट",
+                hl_3_title: "नि:शुल्क वाई-फाई",
+                hl_3_sub: "उच्च गतिको इन्टरनेट",
+                hl_4_title: "२४ घण्टा सेवा",
+                hl_4_sub: "तपाईंको सेवामा सधैं तयार",
+                rooms_kicker: "आरामदायी बसाइ",
+                rooms_title: "हाम्रा दुइटा विशेष कोठाहरू",
+                rooms_sub: "तपाईंको आवश्यकता र बजेट अनुसार उत्तम कोठा छनोट गर्नुहोस्।",
+                room_available: "उपलब्ध छ",
+                per_night: "/ रात",
+                deluxe_price_num: "रू. १,०००",
+                family_price_num: "रू. ८००",
+                deluxe_title: "१. डिलक्स रुम (Deluxe Room)",
+                deluxe_cap: "अधिकतम २ जना",
+                deluxe_desc: "जोडी वा एकल यात्रुहरूका लागि शान्त, सफा र आधुनिक सुविधाले भरिपूर्ण डिलक्स कोठा। बाल्कोनीबाट पोखराको रमणीय दृश्य हेर्न सकिन्छ।",
+                deluxe_btn: "डिलक्स रुम बुक गर्नुहोस्",
+                family_title: "२. फेमिली सुइट (Family Suite)",
+                family_cap: "अधिकतम ४-५ जना",
+                family_desc: "परिवार र समूहका लागि फराकिलो र आरामदायी सुइट। दुईवटा डबल बेड, बैठक क्षेत्र र बिहानको नि:शुल्क नेपाली नास्ता समावेश छ।",
+                family_btn: "फेमिली सुइट बुक गर्नुहोस्",
+                feat_wifi: "नि:शुल्क Wi-Fi",
+                feat_ac: "एसी (AC)",
+                feat_bath: "एट्याच बाथरूम",
+                feat_tv: "स्मार्ट टिभी",
+                feat_balcony: "बाल्कोनी भ्यू",
+                feat_kettle: "केटल सुविधा",
+                feat_2beds: "२ डबल बेड",
+                feat_sofa: "बैठक क्षेत्र",
+                feat_breakfast: "नास्ता सहित",
+                feat_water: "तातो/चिसो पानी",
+                menu_kicker: "स्वादिष्ट परिकार",
+                menu_title: "रेस्टुरेन्ट मेनु",
+                cat_all: "सबै",
+                cat_snacks: "खाजा / नास्ता",
+                cat_main: "मुख्य खाना",
+                cat_drinks: "पेय पदार्थ",
+                add_to_order: "अर्डरमा थप्नुहोस्",
+                booking_title: "अनलाइन कोठा बुकिङ",
+                booking_sub: "फारम भर्नुहोस् र तुरुन्तै बुकिङ पुष्टि आईडी प्राप्त गर्नुहोस्।",
+                backend_connected: "ब्याकइन्ड जोडिएको छ",
+                lbl_select_room: "कोठा छान्नुहोस् *",
+                opt_deluxe: "डिलक्स रुम (रू. १,००० / रात)",
+                opt_family: "फेमिली सुइट (रू. ८०० / रात)",
+                lbl_guests: "पाहुना संख्या *",
+                lbl_checkin: "चेक-इन मिति (आउने) *",
+                lbl_checkout: "चेक-आउट मिति (फर्कने) *",
+                lbl_guest_name: "पाहुनाको पूरा नाम *",
+                ph_guest_name: "जस्तै: राम बहादुर थापा",
+                lbl_phone: "फोन नम्बर *",
+                ph_phone: "९८XXXXXXXX",
+                lbl_email: "इमेल ठेगाना",
+                lbl_duration: "बसाइ अवधि:",
+                lbl_tax_note: "कर र सेवा शुल्क सहित अनुमानित जम्मा रकम",
+                lbl_total: "जम्मा रकम",
+                btn_confirm_booking: "बुकिङ पक्का गर्नुहोस् (WhatsApp)",
+                contact_kicker: "सम्पर्क गर्नुहोस्",
+                contact_title: "हामीलाई भेट्नुहोस् वा सन्देश पठाउनुहोस्",
+                contact_desc: "होटेल बुकिङ, पार्टी अर्डर वा अन्य कुनै जिज्ञासा भएमा तलको सम्पर्क माध्यम वा फारम मार्फत हामीलाई सिधै सन्देश पठाउन सक्नुहुन्छ।",
+                lbl_address: "ठेगाना",
+                lbl_phone_title: "फोन नम्बर",
+                lbl_email_title: "इमेल",
+                contact_form_title: "सन्देश पठाउनुहोस्",
+                lbl_your_name: "तपाईंको नाम *",
+                ph_full_name: "पूरा नाम",
+                lbl_contact_info: "फोन वा इमेल *",
+                ph_contact_info: "९८XXXXXXXX वा email@example.com",
+                lbl_message: "तपाईंको सन्देश *",
+                ph_message: "आफ्नो जिज्ञासा वा सुझाव यहाँ लेख्नुहोस्...",
+                btn_send_msg: "सन्देश पठाउनुहोस् (WhatsApp)",
+                footer_brand: "नमस्ते रेस्टुरेन्ट एन्ड होटेल",
+                footer_desc: "हरियोखर्क हस्पिटल, वडा १५, कास्की (Hariyokharka Hospital ward 15-kaski) मा अवस्थित हाम्रो होटेल र रेस्टुरेन्टमा तपाईंलाई हार्दिक स्वागत छ। नेपाली स्वाद र न्यानो आतिथ्यको भरपर्दो गन्तव्य।",
+                footer_links: "छिटो लिङ्कहरू",
+                footer_deluxe: "डिलक्स रुम (रू. १,०००)",
+                footer_family: "फेमिली सुइट (रू. ८००)",
+                footer_hours_title: "खुल्ने समय र सम्पर्क",
+                footer_res_hours: "रेस्टुरेन्ट: बिहान ६:३० - राती १०:३० बजे",
+                footer_hotel_hours: "होटेल रिसेप्सन: २४ सै घण्टा खुल्ला",
+                footer_loc_lbl: "स्थान:",
+                footer_phone_lbl: "फोन:",
+                footer_email_lbl: "इमेल:",
+                footer_copy: "© २०२६ नमस्ते रेस्टुरेन्ट एन्ड होटेल, Hariyokharka Hospital ward 15-kaski। सर्वाधिकार सुरक्षित।",
+                cart_title: "तपाईंको खाना अर्डर",
+                cart_total_lbl: "जम्मा रकम:",
+                ph_order_customer: "तपाईंको नाम / कोठा नं. (जस्तै: डिलक्स रुम)",
+                btn_confirm_order: "अर्डर पक्का गर्नुहोस् (WhatsApp)",
+                cart_empty: "तपाईंको कार्ट खाली छ।",
+                admin_title: "बुकिङ व्यवस्थापन (ब्याकइन्ड ड्यासबोर्ड)",
+                admin_sub: "रियल-टाइम कोठा बुकिङ, खाना अर्डर र सम्पर्क सन्देशहरू",
+                tab_bookings: "कोठा बुकिङहरू",
+                tab_orders: "खाना अर्डरहरू",
+                tab_messages: "सम्पर्क सन्देशहरू",
+                night_word: "रात"
+            },
+            en: {
+                brand_name: "Namaste Restaurant",
+                brand_sub: "& Hotel • Pokhara",
+                nav_home: "Home",
+                nav_rooms: "Rooms",
+                nav_all_rooms: "All Rooms",
+                nav_all_rooms_sub: "Compare amenities & rates",
+                nav_deluxe: "1. Deluxe Room",
+                nav_family: "2. Family Suite",
+                deluxe_price_tag: "Rs. 1,000 / night",
+                family_price_tag: "Rs. 800 / night",
+                nav_menu: "Restaurant / Menu",
+                nav_booking: "Book Room",
+                nav_contact: "Contact",
+                nav_admin: "Manage Bookings",
+                mob_rooms_heading: "Our Rooms",
+                mob_deluxe: "• Deluxe Room (Rs. 1,000/night)",
+                mob_family: "• Family Suite (Rs. 800/night)",
+                mob_admin: "Manage Bookings (Backend)",
+                hero_badge: "Authentic Nepali hospitality in the heart of Pokhara",
+                hero_title_1: "Namaste Restaurant",
+                hero_title_2: "& Hotel",
+                hero_desc: "Comfortable and clean rooms, organic Nepali cuisine, and warm service. We are dedicated to making your stay with family and friends unforgettable.",
+                hero_cta_book: "Book a Room",
+                hero_cta_menu: "View Menu",
+                hl_1_title: "2 Premium Rooms",
+                hl_1_sub: "Deluxe & Family Suite",
+                hl_2_title: "Fresh Nepali Food",
+                hl_2_sub: "Momo, Thakali & Snacks",
+                hl_3_title: "Free Wi-Fi",
+                hl_3_sub: "High-speed internet",
+                hl_4_title: "24/7 Service",
+                hl_4_sub: "Always ready to serve",
+                rooms_kicker: "Comfortable Stay",
+                rooms_title: "Our Two Special Rooms",
+                rooms_sub: "Choose the best room according to your needs and budget.",
+                room_available: "Available",
+                per_night: "/ night",
+                deluxe_price_num: "Rs. 1,000",
+                family_price_num: "Rs. 800",
+                deluxe_title: "1. Deluxe Room",
+                deluxe_cap: "Max 2 Guests",
+                deluxe_desc: "Peaceful, clean, and modern deluxe room ideal for couples or solo travelers. Enjoy scenic views of Pokhara from the balcony.",
+                deluxe_btn: "Book Deluxe Room",
+                family_title: "2. Family Suite",
+                family_cap: "Max 4-5 Guests",
+                family_desc: "Spacious and comfortable suite for families and groups. Features two double beds, a seating area, and complimentary morning breakfast.",
+                family_btn: "Book Family Suite",
+                feat_wifi: "Free Wi-Fi",
+                feat_ac: "Air Conditioning",
+                feat_bath: "Attached Bath",
+                feat_tv: "Smart TV",
+                feat_balcony: "Balcony View",
+                feat_kettle: "Electric Kettle",
+                feat_2beds: "2 Double Beds",
+                feat_sofa: "Seating Area",
+                feat_breakfast: "Breakfast Incl.",
+                feat_water: "Hot/Cold Water",
+                menu_kicker: "Delicious Cuisine",
+                menu_title: "Restaurant Menu",
+                cat_all: "All",
+                cat_snacks: "Snacks / Breakfast",
+                cat_main: "Main Course",
+                cat_drinks: "Beverages",
+                add_to_order: "Add to Order",
+                booking_title: "Online Room Booking",
+                booking_sub: "Fill out the form to receive instant booking confirmation.",
+                backend_connected: "Backend Connected",
+                lbl_select_room: "Select Room *",
+                opt_deluxe: "Deluxe Room (Rs. 1,000 / night)",
+                opt_family: "Family Suite (Rs. 800 / night)",
+                lbl_guests: "Number of Guests *",
+                lbl_checkin: "Check-in Date *",
+                lbl_checkout: "Check-out Date *",
+                lbl_guest_name: "Guest Full Name *",
+                ph_guest_name: "e.g., Ram Bahadur Thapa",
+                lbl_phone: "Phone Number *",
+                ph_phone: "98XXXXXXXX",
+                lbl_email: "Email Address",
+                lbl_duration: "Stay Duration:",
+                lbl_tax_note: "Estimated total including taxes and service charge",
+                lbl_total: "Total Amount",
+                btn_confirm_booking: "Confirm Booking (WhatsApp)",
+                contact_kicker: "Get in Touch",
+                contact_title: "Visit Us or Send a Message",
+                contact_desc: "For hotel bookings, party orders, or any inquiries, feel free to reach out via the contact details or form below.",
+                lbl_address: "Address",
+                lbl_phone_title: "Phone Numbers",
+                lbl_email_title: "Email",
+                contact_form_title: "Send Message",
+                lbl_your_name: "Your Name *",
+                ph_full_name: "Full Name",
+                lbl_contact_info: "Phone or Email *",
+                ph_contact_info: "98XXXXXXXX or email@example.com",
+                lbl_message: "Your Message *",
+                ph_message: "Write your inquiry or feedback here...",
+                btn_send_msg: "Send Message (WhatsApp)",
+                footer_brand: "Namaste Restaurant & Hotel",
+                footer_desc: "Welcome to our hotel and restaurant located at Hariyokharka Hospital ward 15-kaski. Your trusted destination for authentic Nepali taste and warm hospitality.",
+                footer_links: "Quick Links",
+                footer_deluxe: "Deluxe Room (Rs. 1,000)",
+                footer_family: "Family Suite (Rs. 800)",
+                footer_hours_title: "Opening Hours & Contact",
+                footer_res_hours: "Restaurant: 6:30 AM - 10:30 PM",
+                footer_hotel_hours: "Hotel Reception: Open 24/7",
+                footer_loc_lbl: "Location:",
+                footer_phone_lbl: "Phone:",
+                footer_email_lbl: "Email:",
+                footer_copy: "© 2026 Namaste Restaurant & Hotel, Hariyokharka Hospital ward 15-kaski. All rights reserved.",
+                cart_title: "Your Food Order",
+                cart_total_lbl: "Total Amount:",
+                ph_order_customer: "Your Name / Room No. (e.g., Deluxe Room)",
+                btn_confirm_order: "Confirm Order (WhatsApp)",
+                cart_empty: "Your cart is empty.",
+                admin_title: "Booking Management (Backend Dashboard)",
+                admin_sub: "Real-time room bookings, food orders, and contact messages",
+                tab_bookings: "Room Bookings",
+                tab_orders: "Food Orders",
+                tab_messages: "Contact Messages",
+                night_word: "night(s)"
+            }
+        };
+
+        // नेपाली अङ्क रूपान्तरण सहयोगी
+        function toNepaliDigits(num) {
+            const nepali = ['०','१','२','३','४','५','६','७','८','९'];
+            return String(num).replace(/\d/g, d => nepali[d]);
+        }
+        function formatNum(num) {
+            return currentLang === 'ne' ? toNepaliDigits(num) : String(num);
+        }
+        function formatNPR(amount) {
+            const formatted = Number(amount).toLocaleString('en-IN');
+            return currentLang === 'ne' ? 'रू. ' + toNepaliDigits(formatted) : 'Rs. ' + formatted;
+        }
+
+        // भाषा परिवर्तन लागू गर्ने फङ्क्सन
+        window.applyLanguage = function(lang) {
+            currentLang = lang;
+            localStorage.setItem('namaste_lang', lang);
+            document.documentElement.lang = lang;
+
+            const dict = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key]) el.placeholder = dict[key];
+            });
+
+            document.getElementById('langLabel').textContent = lang === 'ne' ? 'EN | ने' : 'ने | EN';
+            document.getElementById('mobileLangLabel').textContent = lang === 'ne' ? 'Switch to English (EN)' : 'नेपाली भाषामा बदल्नुहोस् (ने)';
+
+            // डायनामिक भागहरू पुन: रेन्डर
+            const activeFilter = document.querySelector('.filter-btn.bg-maroon-900')?.dataset.category || 'all';
+            renderMenu(activeFilter);
+            updateCartUI();
+            calculateBookingPrice();
+        };
+
+        window.toggleLanguage = function() {
+            const next = currentLang === 'ne' ? 'en' : 'ne';
+            applyLanguage(next);
+            showToast(next === 'en' ? 'Language switched to English.' : 'भाषा नेपालीमा परिवर्तन गरियो।', 'info');
+        };
+
+        // ==================== मेनु डेटा ====================
+        const menuItems = [
+            { id: 1, name: "म:म: (बफ / चिकेन)", nameEn: "Momo (Buff / Chicken)", category: "snacks", price: 180, desc: "ताजा अचार र झोल सहितको स्वादिलो स्टिम म:म:।", descEn: "Delicious steamed momos served with fresh achar and soup.", img: "https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=500&q=80" },
+            { id: 2, name: "थकाली खाना सेट", nameEn: "Thakali Khana Set", category: "main", price: 450, desc: "घ्यु, कालो दाल, गुन्द्रुक, साग र स्थानीय चामलको भात।", descEn: "Authentic set with ghee, black lentil, gundruk, greens, and rice.", img: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=500&q=80" },
+            { id: 3, name: "भेज / चिकेन चाउमिन", nameEn: "Veg / Chicken Chowmein", category: "snacks", price: 160, desc: "नेपाली मसलामा भुटिएको तातो र स्वादिष्ट चाउमिन।", descEn: "Stir-fried noodles tossed in flavorful Nepali spices.", img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=500&q=80" },
+            { id: 4, name: "मसला दुध चिया", nameEn: "Masala Milk Tea", category: "drinks", price: 50, desc: "इलाइची र अदुवा हालेको मीठो नेपाली चिया।", descEn: "Sweet Nepali tea brewed with cardamom and ginger.", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=500&q=80" },
+            { id: 5, name: "सेकुवा र भुजा सेट", nameEn: "Sekuwa & Bhuja Set", category: "snacks", price: 320, desc: "कोइलामा पोलेको स्वादिलो सेकुवा र अचार।", descEn: "Charcoal-grilled smoky sekuwa served with puffed rice and pickle.", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=500&q=80" },
+            { id: 6, name: "सादा नेपाली दाल भात", nameEn: "Simple Nepali Dal Bhat", category: "main", price: 280, desc: "घरकै स्वादको ताजा तरकारी र दाल भात।", descEn: "Home-style lentil soup, steamed rice, and fresh seasonal curry.", img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=500&q=80" },
+            { id: 7, name: "मीठो दही लस्सी", nameEn: "Sweet Yogurt Lassi", category: "drinks", price: 120, desc: "काजु र बदाम राखिएको चिसो लस्सी।", descEn: "Chilled sweet lassi topped with cashews and almonds.", img: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=500&q=80" },
+            { id: 8, name: "कागती पानी (लेमनेड)", nameEn: "Fresh Lemonade", category: "drinks", price: 80, desc: "ताजा कागती र पुदिनाको स्फूर्तिदायी पेय।", descEn: "Refreshing drink made with fresh lime and mint leaves.", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=500&q=80" }
+        ];
+
+        let cart = [];
+        let db = null;
+        let useFirebase = false;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'namaste-hotel-app';
+
+        // इन-मेमोरी फलब्याक स्टोर (Firebase नभएमा)
+        let localStore = {
+            bookings: [],
+            orders: [],
+            messages: []
+        };
+
+        // मेनु रेन्डर गर्ने
+        function renderMenu(category = 'all') {
+            const grid = document.getElementById('menuGrid');
+            const filtered = category === 'all' ? menuItems : menuItems.filter(i => i.category === category);
+            const btnText = translations[currentLang].add_to_order;
+            grid.innerHTML = filtered.map(item => {
+                const title = currentLang === 'en' ? item.nameEn : item.name;
+                const desc = currentLang === 'en' ? item.descEn : item.desc;
+                return `
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-amber-100 hover:shadow-xl transition-all flex flex-col">
+                    <div class="h-44 overflow-hidden relative">
+                        <img src="${item.img}" alt="${title}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/7f1d1d/fbbf24?text=Food'">
+                        <span class="absolute top-3 right-3 bg-maroon-950/90 text-gold-400 text-xs font-bold px-3 py-1 rounded-full shadow">${formatNPR(item.price)}</span>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h4 class="font-bold text-maroon-900 text-lg mb-1">${title}</h4>
+                        <p class="text-gray-500 text-xs leading-relaxed mb-4 flex-1">${desc}</p>
+                        <button onclick="addToCart(${item.id})" class="w-full py-2.5 rounded-xl bg-amber-100 hover:bg-maroon-900 text-maroon-900 hover:text-gold-400 font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i> ${btnText}
+                        </button>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        // फिल्टर बटन क्लिक
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-maroon-900', 'text-gold-400', 'shadow');
+                    b.classList.add('bg-white', 'text-maroon-900', 'border', 'border-amber-200');
+                });
+                btn.classList.add('bg-maroon-900', 'text-gold-400', 'shadow');
+                btn.classList.remove('bg-white', 'text-maroon-900', 'border', 'border-amber-200');
+                renderMenu(btn.dataset.category);
+            });
+        });
+
+        // कार्ट फङ्क्सनहरू
+        window.addToCart = function(id) {
+            const item = menuItems.find(i => i.id === id);
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...item, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`"${item.name}" अर्डर कार्टमा थपियो।`);
+        };
+
+        window.updateCartQty = function(id, delta) {
+            const idx = cart.findIndex(c => c.id === id);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            updateCartUI();
+        };
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+            document.getElementById('cartBadge').textContent = formatNum(totalQty);
+            const list = document.getElementById('cartItemsList');
+            const totalEl = document.getElementById('cartTotalAmount');
+
+            if (cart.length === 0) {
+                list.innerHTML = `<div class="text-center py-10 text-gray-400"><i class="fa-solid fa-basket-shopping text-4xl mb-2"></i><p>${translations[currentLang].cart_empty}</p></div>`;
+                totalEl.textContent = formatNPR(0);
+                return;
+            }
+
+            let total = 0;
+            list.innerHTML = cart.map(item => {
+                total += item.price * item.qty;
+                const title = currentLang === 'en' ? item.nameEn : item.name;
+                return `
+                    <div class="flex items-center justify-between bg-cream p-3 rounded-xl border border-amber-100">
+                        <div>
+                            <h5 class="font-bold text-sm text-maroon-900">${title}</h5>
+                            <span class="text-xs text-gray-500">${formatNPR(item.price)} x ${formatNum(item.qty)}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="updateCartQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-gray-200 hover:bg-gray-300 font-bold text-sm">-</button>
+                            <span class="font-bold text-sm w-5 text-center">${formatNum(item.qty)}</span>
+                            <button onclick="updateCartQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-maroon-900 text-gold-400 font-bold text-sm">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            totalEl.textContent = formatNPR(total);
+        }
+
+        // कोठा छनोट बटन
+        window.selectRoomForBooking = function(roomKey) {
+            document.getElementById('bookingRoom').value = roomKey;
+            calculateBookingPrice();
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        // मिति र मूल्य गणना
+        function setDefaultDates() {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(today.getDate() + 1);
+            document.getElementById('checkInDate').valueAsDate = today;
+            document.getElementById('checkOutDate').valueAsDate = tomorrow;
+            calculateBookingPrice();
+        }
+
+        function calculateBookingPrice() {
+            const select = document.getElementById('bookingRoom');
+            const pricePerNight = Number(select.options[select.selectedIndex].dataset.price);
+            const inDate = new Date(document.getElementById('checkInDate').value);
+            const outDate = new Date(document.getElementById('checkOutDate').value);
+            let nights = Math.ceil((outDate - inDate) / (1000 * 60 * 60 * 24));
+            if (isNaN(nights) || nights < 1) nights = 1;
+            document.getElementById('calcNights').textContent = `${formatNum(nights)} ${translations[currentLang].night_word}`;
+            document.getElementById('calcTotal').textContent = formatNPR(nights * pricePerNight);
+            return { nights, total: nights * pricePerNight };
+        }
+        // फारम सबमिट: कोठा बुकिङ (Backend + WhatsApp)
+        document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const roomSelect = document.getElementById('bookingRoom');
+            const roomName = roomSelect.value === 'deluxe' ? 'डिलक्स रुम (Deluxe Room)' : 'फेमिली सुइट (Family Suite)';
+            const { nights, total } = calculateBookingPrice();
+
+            const payload = {
+                roomName,
+                guests: document.getElementById('bookingGuests').value,
+                checkIn: document.getElementById('checkInDate').value,
+                checkOut: document.getElementById('checkOutDate').value,
+                guestName: document.getElementById('guestName').value,
+                phone: document.getElementById('guestPhone').value,
+                email: document.getElementById('guestEmail').value,
+                nights,
+                total,
+                status: 'प्रतीक्षारत'
+            };
+
+            const id = await saveToBackend('bookings', payload);
+            const waText = `Namaste Restaurant & Hotel - Room Booking\nID: ${id}\nRoom: ${payload.roomName}\nGuests: ${payload.guests}\nCheck-in: ${payload.checkIn}\nCheck-out: ${payload.checkOut}\nNights: ${payload.nights}\nTotal: Rs. ${payload.total}\nName: ${payload.guestName}\nPhone: ${payload.phone}\nEmail: ${payload.email || 'N/A'}`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`, '_blank');
+
+            e.target.reset();
+            setDefaultDates();
+            showToast(currentLang === 'en' ? `Booking saved! Opening WhatsApp... ID: ${id.slice(0, 8)}` : `बधाई छ! तपाईंको बुकिङ दर्ता भयो। WhatsApp खुल्दैछ... आईडी: ${id.slice(0, 8)}`);
+        });
+
+        // खाना अर्डर सबमिट (Backend + WhatsApp)
+        window.submitFoodOrder = async function() {
+            if (cart.length === 0) {
+                showToast(currentLang === 'en' ? 'Please add food items first.' : 'कृपया पहिले मेनुबाट खाना छान्नुहोस्।', 'error');
+                return;
+            }
+            const customer = document.getElementById('orderCustomerName').value.trim() || (currentLang === 'en' ? 'Walk-in Guest' : 'वाक-इन पाहुना');
+            const itemsSummary = cart.map(i => `${currentLang === 'en' ? i.nameEn : i.name} (x${i.qty})`).join(', ');
+            const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            await saveToBackend('orders', {
+                customer,
+                items: itemsSummary,
+                total,
+                status: 'तयार हुँदै'
+            });
+
+            const waText = `Namaste Restaurant & Hotel - Food Order\nCustomer/Room: ${customer}\nItems: ${itemsSummary}\nTotal: Rs. ${total}`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`, '_blank');
+
+            cart = [];
+            updateCartUI();
+            document.getElementById('orderCustomerName').value = '';
+            closeCartModal();
+            showToast(currentLang === 'en' ? 'Order confirmed! Opening WhatsApp...' : 'तपाईंको खाना अर्डर भान्सा र WhatsApp मा पठाइयो!');
+        };
+
+        // सम्पर्क फारम सबमिट (Backend + WhatsApp)
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value;
+            const contact = document.getElementById('contactInfo').value;
+            const message = document.getElementById('contactMessage').value;
+
+            await saveToBackend('messages', { name, contact, message, status: 'नयाँ' });
+
+            const waText = `Namaste Restaurant & Hotel - Inquiry\nName: ${name}\nContact: ${contact}\nMessage: ${message}`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`, '_blank');
+
+            e.target.reset();
+            showToast(currentLang === 'en' ? 'Message saved! Opening WhatsApp...' : 'तपाईंको सन्देश प्राप्त भयो र WhatsApp खुल्दैछ। धन्यवाद!');
+        });
+
+        // ==================== Firebase ब्याकइन्ड सेटअप ====================
+        async function initBackend() {
+            try {
+                if (typeof __firebase_config !== 'undefined') {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    const auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    useFirebase = true;
+                    document.getElementById('backendStatusText').textContent = 'क्लाउड ब्याकइन्ड सक्रिय';
+                    setupRealtimeListeners();
+                } else {
+                    throw new Error("Local mode");
+                }
+            } catch (e) {
+                useFirebase = false;
+                document.getElementById('backendStatusDot').className = 'w-2.5 h-2.5 rounded-full bg-gold-400';
+                document.getElementById('backendStatusText').textContent = 'सिमुलेटेड ब्याकइन्ड सक्रिय';
+                renderAdminData();
+            }
+        }
+
+        function setupRealtimeListeners() {
+            if (!useFirebase || !db) return;
+            const collections = ['bookings', 'orders', 'messages'];
+            collections.forEach(colName => {
+                const colRef = collection(db, 'artifacts', appId, 'public', 'data', colName);
+                onSnapshot(colRef, (snapshot) => {
+                    localStore[colName] = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    localStore[colName].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    renderAdminData();
+                }, (err) => console.error(err));
+            });
+        }
+
+        async function saveToBackend(colName, payload) {
+            const record = { ...payload, createdAt: Date.now() };
+            if (useFirebase && db) {
+                const colRef = collection(db, 'artifacts', appId, 'public', 'data', colName);
+                const docRef = await addDoc(colRef, record);
+                return docRef.id;
+            } else {
+                const id = 'NM-' + Math.floor(1000 + Math.random() * 9000);
+                localStore[colName].unshift({ id, ...record });
+                renderAdminData();
+                return id;
+            }
+        }
+
+        window.updateRecordStatus = async function(colName, id, status) {
+            if (useFirebase && db) {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', colName, id);
+                await updateDoc(docRef, { status });
+            } else {
+                const item = localStore[colName].find(x => x.id === id);
+                if (item) item.status = status;
+                renderAdminData();
+            }
+            showToast(`स्थिति "${status}" मा अपडेट गरियो।`);
+        };
+
+        window.deleteRecord = async function(colName, id) {
+            if (useFirebase && db) {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', colName, id);
+                await deleteDoc(docRef);
+            } else {
+                localStore[colName] = localStore[colName].filter(x => x.id !== id);
+                renderAdminData();
+            }
+            showToast('रेकर्ड सफलतापूर्वक हटाइयो।', 'info');
+        };
+
+        // फारम सबमिट: कोठा बुकिङ
+        document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const roomSelect = document.getElementById('bookingRoom');
+            const roomName = roomSelect.value === 'deluxe' ? 'डिलक्स रुम' : 'फेमिली सुइट';
+            const { nights, total } = calculateBookingPrice();
+
+            const payload = {
+                roomName,
+                guests: document.getElementById('bookingGuests').value,
+                checkIn: document.getElementById('checkInDate').value,
+                checkOut: document.getElementById('checkOutDate').value,
+                guestName: document.getElementById('guestName').value,
+                phone: document.getElementById('guestPhone').value,
+                email: document.getElementById('guestEmail').value,
+                nights,
+                total,
+                status: 'प्रतीक्षारत'
+            };
+
+            const id = await saveToBackend('bookings', payload);
+            e.target.reset();
+            setDefaultDates();
+            showToast(`बधाई छ! तपाईंको बुकिङ दर्ता भयो। आईडी: ${id.slice(0, 8)}`);
+        });
+
+        // खाना अर्डर सबमिट
+        window.submitFoodOrder = async function() {
+            if (cart.length === 0) {
+                showToast('कृपया पहिले मेनुबाट खाना छान्नुहोस्।', 'error');
+                return;
+            }
+            const customer = document.getElementById('orderCustomerName').value.trim() || 'वाक-इन पाहुना';
+            const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            await saveToBackend('orders', {
+                customer,
+                items: cart.map(i => `${i.name} (x${i.qty})`).join(', '),
+                total,
+                status: 'तयार हुँदै'
+            });
+            cart = [];
+            updateCartUI();
+            document.getElementById('orderCustomerName').value = '';
+            closeCartModal();
+            showToast('तपाईंको खाना अर्डर भान्सामा पठाइयो!');
+        };
+
+        // सम्पर्क फारम सबमिट
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await saveToBackend('messages', {
+                name: document.getElementById('contactName').value,
+                contact: document.getElementById('contactInfo').value,
+                message: document.getElementById('contactMessage').value,
+                status: 'नयाँ'
+            });
+            e.target.reset();
+            showToast('तपाईंको सन्देश प्राप्त भयो। धन्यवाद!');
+        });
+
+        // एडमिन ड्यासबोर्ड रेन्डर
+        function renderAdminData() {
+            const bList = document.getElementById('adminBookingsList');
+            bList.innerHTML = localStore.bookings.length === 0 
+                ? `<p class="text-center text-gray-400 py-8">अहिलेसम्म कुनै कोठा बुकिङ छैन।</p>`
+                : localStore.bookings.map(b => `
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-amber-200 flex flex-col sm:flex-row justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="font-bold text-maroon-900">${b.guestName}</span>
+                                <span class="text-xs px-2.5 py-0.5 rounded-full font-bold ${b.status === 'पुष्टि भएको' ? 'bg-green-100 text-green-700' : b.status === 'रद्द भएको' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800'}">${b.status}</span>
+                            </div>
+                            <p class="text-sm text-gray-700 font-medium">${b.roomName} • ${toNepaliDigits(b.nights)} रात • ${formatNPR(b.total)}</p>
+                            <p class="text-xs text-gray-500 mt-1">चेक-इन: ${b.checkIn} | चेक-आउट: ${b.checkOut} | फोन: ${b.phone}</p>
+                        </div>
+                        <div class="flex items-center gap-2 self-end sm:self-center">
+                            <button onclick="updateRecordStatus('bookings', '${b.id}', 'पुष्टि भएको')" class="px-3 py-1.5 rounded-lg bg-green-600 text-white text-xs font-bold hover:bg-green-700">पुष्टि</button>
+                            <button onclick="updateRecordStatus('bookings', '${b.id}', 'रद्द भएको')" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-bold hover:bg-amber-700">रद्द</button>
+                            <button onclick="deleteRecord('bookings', '${b.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-600 text-xs font-bold hover:bg-red-200"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                `).join('');
+
+            const oList = document.getElementById('adminOrdersList');
+            oList.innerHTML = localStore.orders.length === 0
+                ? `<p class="text-center text-gray-400 py-8">अहिलेसम्म कुनै खाना अर्डर छैन।</p>`
+                : localStore.orders.map(o => `
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-amber-200 flex flex-col sm:flex-row justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="font-bold text-maroon-900">${o.customer}</span>
+                                <span class="text-xs px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold">${o.status}</span>
+                            </div>
+                            <p class="text-sm text-gray-700">${o.items}</p>
+                            <p class="text-xs font-bold text-gold-600 mt-1">जम्मा: ${formatNPR(o.total)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 self-end sm:self-center">
+                            <button onclick="updateRecordStatus('orders', '${o.id}', 'पठाइयो')" class="px-3 py-1.5 rounded-lg bg-green-600 text-white text-xs font-bold">पूरा भयो</button>
+                            <button onclick="deleteRecord('orders', '${o.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-600 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                `).join('');
+
+            const mList = document.getElementById('adminMessagesList');
+            mList.innerHTML = localStore.messages.length === 0
+                ? `<p class="text-center text-gray-400 py-8">अहिलेसम्म कुनै सन्देश छैन।</p>`
+                : localStore.messages.map(m => `
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-amber-200 flex justify-between gap-4">
+                        <div>
+                            <span class="font-bold text-maroon-900">${m.name}</span>
+                            <span class="text-xs text-gray-500 ml-2">(${m.contact})</span>
+                            <p class="text-sm text-gray-700 mt-1">${m.message}</p>
+                        </div>
+                        <button onclick="deleteRecord('messages', '${m.id}')" class="self-start px-3 py-1.5 rounded-lg bg-red-100 text-red-600 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `).join('');
+        }
+
+        // मोडल र मोबाइल मेनु कन्ट्रोलहरू
+        window.openCartModal = () => document.getElementById('cartModal').classList.remove('hidden');
+        window.closeCartModal = () => document.getElementById('cartModal').classList.add('hidden');
+        window.openAdminModal = () => { renderAdminData(); document.getElementById('adminModal').classList.remove('hidden'); };
+        window.closeAdminModal = () => document.getElementById('adminModal').classList.add('hidden');
+
+        window.switchAdminTab = function(tab) {
+            ['Bookings', 'Orders', 'Messages'].forEach(t => {
+                document.getElementById(`admin${t}List`).classList.add('hidden');
+                const btn = document.getElementById(`tab${t}`);
+                btn.classList.remove('border-maroon-900', 'text-maroon-900');
+                btn.classList.add('border-transparent', 'text-gray-500');
+            });
+            const cap = tab.charAt(0).toUpperCase() + tab.slice(1);
+            document.getElementById(`admin${cap}List`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab${cap}`);
+            activeBtn.classList.add('border-maroon-900', 'text-maroon-900');
+            activeBtn.classList.remove('border-transparent', 'text-gray-500');
+        };
+
+        const mobileMenu = document.getElementById('mobileMenu');
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        window.closeMobileMenu = () => mobileMenu.classList.add('hidden');
+        document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', closeMobileMenu));
+
+        // सुरुवात
+        applyLanguage(currentLang);
+        setDefaultDates();
+        initBackend();
+    </script>
+</body>
+</html>
